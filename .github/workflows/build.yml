@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest # Apple Silicon macOS runner
+    runs-on: macos-14 # Apple Silicon macOS runner
 
     steps:
       - name: Check out repository code
