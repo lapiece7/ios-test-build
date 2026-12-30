@@ -1,0 +1,26 @@
+name: iOS Test Build
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: # Adds a manual "Run workflow" button in the Actions tab
+
+jobs:
+  build:
+    runs-on: macos-15 # Apple Silicon macOS runner
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Verify macOS & Xcode environment
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Compile and run a quick Swift test
+        run: |
+          echo 'print("Hello from macOS in the cloud!")' > hello.swift
+          swiftc hello.swift -o hello
+          ./hello
